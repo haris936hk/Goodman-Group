@@ -6,6 +6,12 @@
   "engines": {
     "node": ">=24.22.1 <25"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4"
+  ],
   "packageManager": "npm@11.17.0",
   "overrides": {
     "dompurify": "3.4.17",

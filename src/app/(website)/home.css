@@ -50,7 +50,7 @@
     transparent 100%
   );
   opacity: 0.11;
-  animation: ambient-drift 14s ease-in-out infinite alternate;
+  contain: strict;
 }
 
 .ambient-orb-one {
@@ -63,14 +63,6 @@
   --orb-color: var(--goodman-blue);
   top: calc(36% - 11rem);
   left: -29rem;
-  animation-delay: -7s;
-}
-
-@keyframes ambient-drift {
-  to {
-    translate: 2rem 4rem;
-    scale: 1.08;
-  }
 }
 
 /* Progressive scroll reveals (managed via IntersectionObserver in ScrollExperience) */
@@ -116,7 +108,14 @@
   width: 66%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(64, 196, 220, 0.19), rgba(23, 74, 135, 0.08) 48%, transparent 72%);
+  background: radial-gradient(
+    circle,
+    rgba(64, 196, 220, 0.19) 0%,
+    rgba(42, 135, 178, 0.13) 26%,
+    rgba(23, 74, 135, 0.08) 48%,
+    rgba(23, 74, 135, 0.025) 62%,
+    transparent 74%
+  );
   filter: blur(18px);
   transform: translate(-50%, -50%);
 }
@@ -334,6 +333,12 @@
 .chapter {
   position: relative;
   padding-block: clamp(6rem, 10vw, 11rem);
+}
+
+.chapter .glass-panel {
+  contain: layout style paint;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .chapter + .chapter::before {
@@ -1120,10 +1125,9 @@
   position: relative;
   border-radius: var(--radius-lg);
   padding: clamp(1.75rem, 4vw, 3rem);
-  background: rgba(8, 24, 42, 0.65);
+  background: rgba(8, 24, 42, 0.84);
   border: 1px solid var(--line);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  contain: layout style paint;
   box-shadow: 0 24px 60px rgba(3, 9, 20, 0.5), inset 0 1px 0 rgba(192, 224, 244, 0.12);
 }
 
@@ -1191,7 +1195,14 @@
 }
 
 .site-shell[data-theme="light"] .hero-glow {
-  background: radial-gradient(circle, rgba(23, 74, 135, 0.08), rgba(15, 116, 144, 0.04) 50%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(23, 74, 135, 0.08) 0%,
+    rgba(19, 95, 140, 0.055) 28%,
+    rgba(15, 116, 144, 0.035) 50%,
+    rgba(15, 116, 144, 0.01) 64%,
+    transparent 74%
+  );
 }
 
 .site-shell[data-theme="light"] .orbit {
@@ -1246,6 +1257,8 @@
 .site-shell[data-theme="light"] .group-core {
   background: radial-gradient(circle at 35% 25%, #ffffff, #e8f1fa 78%);
   border: 1px solid rgba(23, 74, 135, 0.22);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: 0 18px 55px rgba(23, 74, 135, 0.12), inset 0 1px #ffffff;
 }
 
@@ -1539,10 +1552,8 @@
 }
 
 .site-shell[data-theme="light"] .enquiry-card {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(23, 74, 135, 0.16);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 20px 50px rgba(11, 32, 54, 0.07), inset 0 1px 0 #ffffff;
 }
 

@@ -65,7 +65,8 @@ export default function CompaniesPage() {
                         alt={`${company.displayName} logo`}
                         width={company.logo.width}
                         height={company.logo.height}
-                        sizes="auto, 9rem"
+                        sizes="144px"
+                        loading={index < 2 ? "eager" : undefined}
                       />
                     ) : (
                       <span className="directory-text-identity">

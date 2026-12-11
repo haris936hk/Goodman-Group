@@ -139,19 +139,6 @@ svg {
     linear-gradient(180deg, var(--ink-900), var(--ink-950) 68%);
 }
 
-.site-shell::before {
-  position: fixed;
-  z-index: 0;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  opacity: 0.16;
-  background-image: url("/assets/grain.png");
-  background-repeat: repeat;
-  background-size: 144px 144px;
-  mix-blend-mode: soft-light;
-}
-
 .inner-page {
   background:
     radial-gradient(circle at 70% 10%, rgba(22, 111, 168, 0.22), transparent 32rem),
@@ -492,6 +479,8 @@ dialog.mobile-nav-backdrop {
   margin-inline: auto;
   padding: clamp(2.5rem, 5vw, 5rem) 0 1.5rem;
   border-top: 1px solid var(--line-bright);
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 24rem;
 }
 
 .footer-main {
@@ -669,11 +658,6 @@ dialog.mobile-nav-backdrop {
   --glass-opaque: #ffffff;
   --glow-blue: 0 10px 32px rgba(23, 74, 135, 0.07);
   --glow-cyan: 0 10px 28px rgba(15, 116, 144, 0.07);
-}
-
-.site-shell[data-theme="light"]::before {
-  opacity: 0.05;
-  mix-blend-mode: multiply;
 }
 
 .site-shell[data-theme="light"].inner-page {

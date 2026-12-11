@@ -71,6 +71,20 @@ html:has(.technologies-page[data-theme="dark"]), body:has(.technologies-page[dat
 .technologies-status-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--technologies-cyan); box-shadow: 0 0 12px light-dark(#17627722, #90d8f688); }
 .technologies-art { position: relative; aspect-ratio: 1.08; width: 100%; perspective: 1100px; overflow: clip; contain: layout style; }
 .technologies-scene-motion, .technologies-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes technologies-scene-drift {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(65px) rotate(6deg); }
+    }
+    .technologies-hero { view-timeline: --technologies-hero block; }
+    .technologies-scene-motion {
+      animation: technologies-scene-drift auto linear both;
+      animation-timeline: --technologies-hero;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
 .technologies-scene { transform: rotateX(var(--scene-rx)) rotateY(var(--scene-ry)); transition: transform 200ms ease-out; }
 .technologies-stack { --layer-gap: 76px; position: absolute; inset: 15% 20% 21%; transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-32deg); }
 .technologies-plane { position: absolute; inset: 0; transform: translateZ(calc(var(--plane-index) * var(--layer-gap))); transition: transform 700ms cubic-bezier(.22,1,.36,1), opacity 240ms; }
@@ -104,6 +118,18 @@ html:has(.technologies-page[data-theme="dark"]), body:has(.technologies-page[dat
 .technologies-metrics strong { color: var(--technologies-accent); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1; letter-spacing: -.05em; }
 .technologies-metrics span { color: var(--technologies-muted); font-size: .85rem; }
 .technologies-section { padding-block: clamp(64px, 7vw, 112px); }
+.technologies-page #approach {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 44rem;
+}
+.technologies-page #why-goodman {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 42rem;
+}
+.technologies-page #director {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 46rem;
+}
 .technologies-page #contact {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 24rem;

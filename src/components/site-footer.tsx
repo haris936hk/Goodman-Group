@@ -71,7 +71,7 @@ export function SiteFooter({ currentCompanySlug }: { currentCompanySlug?: string
               href="https://maps.app.goo.gl/bcR9n6BEF7GsEq5V6"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View US contact address on Google Maps (opens in a new tab)"
+              aria-label="View on Google Maps: US contact address (opens in a new tab)"
             >
               View on Google Maps <span aria-hidden="true">↗</span>
             </a>
@@ -84,7 +84,7 @@ export function SiteFooter({ currentCompanySlug }: { currentCompanySlug?: string
               href="https://maps.app.goo.gl/ziGKsNTZPDgn5NL27"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Pakistan office on Google Maps (opens in a new tab)"
+              aria-label="View on Google Maps: Pakistan office (opens in a new tab)"
             >
               View on Google Maps <span aria-hidden="true">↗</span>
             </a>
@@ -97,7 +97,7 @@ export function SiteFooter({ currentCompanySlug }: { currentCompanySlug?: string
               href="https://maps.app.goo.gl/JGmf7zXhDnuS7L3Y7"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Pakistan factory on Google Maps (opens in a new tab)"
+              aria-label="View on Google Maps: Pakistan factory (opens in a new tab)"
             >
               View on Google Maps <span aria-hidden="true">↗</span>
             </a>

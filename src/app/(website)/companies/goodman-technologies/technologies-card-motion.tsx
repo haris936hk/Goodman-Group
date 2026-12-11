@@ -42,10 +42,15 @@ export function TechnologiesCardMotion(): null {
           const markers = Array.from(root.querySelectorAll<HTMLElement>(".technologies-stack-rail li"));
           let context: gsap.Context | undefined;
           let frame = 0;
+          let pinFrame = 0;
           let signature = "";
           let stopped = false;
 
           const restoreFlow = () => {
+            cancelAnimationFrame(pinFrame);
+            pinFrame = 0;
+            const hadPinnedState = Boolean(context) || root.dataset.pinned === "true";
+            if (!hadPinnedState) return false;
             context?.revert();
             context = undefined;
             delete root.dataset.pinned;
@@ -57,95 +62,103 @@ export function TechnologiesCardMotion(): null {
               delete marker.dataset.active;
               marker.removeAttribute("aria-current");
             });
+            return true;
           };
 
           const updateLayout = () => {
             if (stopped) return;
-            // Observe content, not the pin spacer: pinning must not trigger a resize loop.
+            // Read all geometric measurements together before any DOM writes to avoid forced reflows.
             const cardHeight = Math.max(...surfaces.map((surface) => surface.offsetHeight));
             const introHeight = intro.offsetHeight;
+            const rootWidth = root.clientWidth;
+            const viewportHeight = window.innerHeight;
             const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-            const nextSignature = `${root.clientWidth}:${window.innerHeight}:${cardHeight}:${introHeight}:${rootFontSize}`;
+            const nextSignature = `${rootWidth}:${viewportHeight}:${cardHeight}:${introHeight}:${rootFontSize}`;
             if (nextSignature === signature) return;
             signature = nextSignature;
-            restoreFlow();
+            const restored = restoreFlow();
 
             const stageHeight = cardHeight + STACK_PEEK;
             if (
               rootFontSize > MAX_PINNED_ROOT_FONT_SIZE ||
-              Math.max(stageHeight, introHeight) + HEADER_CLEARANCE + BOTTOM_CLEARANCE > window.innerHeight
+              Math.max(stageHeight, introHeight) + HEADER_CLEARANCE + BOTTOM_CLEARANCE > viewportHeight
             ) {
-              ScrollTrigger.refresh();
+              if (restored) ScrollTrigger.refresh();
               return;
             }
             const pinTop = Math.round(
               HEADER_CLEARANCE +
-                (window.innerHeight - HEADER_CLEARANCE - BOTTOM_CLEARANCE - Math.max(stageHeight, introHeight)) / 2,
+                (viewportHeight - HEADER_CLEARANCE - BOTTOM_CLEARANCE - Math.max(stageHeight, introHeight)) / 2,
             );
 
             root.style.setProperty("--technology-stage-height", `${stageHeight}px`);
             root.dataset.pinned = "true";
-            context = gsap.context(() => {
-              let active = -1;
-              const syncProgress = (index: number) => {
-                if (active === index) return;
-                active = index;
-                cards.forEach((card, cardIndex) => {
-                  if (cardIndex === index) card.dataset.active = "true";
-                  else delete card.dataset.active;
-                });
-                markers.forEach((marker, markerIndex) => {
-                  if (markerIndex === index) {
-                    marker.dataset.active = "true";
-                    marker.setAttribute("aria-current", "step");
-                  } else {
-                    delete marker.dataset.active;
-                    marker.removeAttribute("aria-current");
-                  }
-                });
-              };
 
-              gsap.set(root, { "--technology-progress": 0 });
-              gsap.set(cards, {
-                y: (index) => -16 * index,
-                scale: (index) => 1 - 0.04 * index,
-                opacity: 1,
-                zIndex: (index) => cards.length - index,
-                transformOrigin: "50% 0%",
-              });
-              syncProgress(0);
-              const timeline: gsap.core.Timeline = gsap.timeline({
-                scrollTrigger: {
-                  trigger: root,
-                  start: `top top+=${pinTop}`,
-                  end: `+=${Math.round(stageHeight * (cards.length - 1))}`,
-                  pin: true,
-                  scrub: 0.5,
-                  invalidateOnRefresh: true,
-                },
-                onUpdate: () => {
-                  let index = 0;
-                  for (let next = 1; next < cards.length; next++) {
-                    if (timeline.time() >= 1.25 + (next - 1) * 1.7) index = next;
+            // Defer ScrollTrigger pin creation by one frame so the browser finishes laying out the pinned state cleanly.
+            pinFrame = requestAnimationFrame(() => {
+              pinFrame = 0;
+              if (stopped || signature !== nextSignature) return;
+              context = gsap.context(() => {
+                let active = -1;
+                const syncProgress = (index: number) => {
+                  if (active === index) return;
+                  active = index;
+                  cards.forEach((card, cardIndex) => {
+                    if (cardIndex === index) card.dataset.active = "true";
+                    else delete card.dataset.active;
+                  });
+                  markers.forEach((marker, markerIndex) => {
+                    if (markerIndex === index) {
+                      marker.dataset.active = "true";
+                      marker.setAttribute("aria-current", "step");
+                    } else {
+                      delete marker.dataset.active;
+                      marker.removeAttribute("aria-current");
+                    }
+                  });
+                };
+
+                gsap.set(root, { "--technology-progress": 0 });
+                gsap.set(cards, {
+                  y: (index) => -16 * index,
+                  scale: (index) => 1 - 0.04 * index,
+                  opacity: 1,
+                  zIndex: (index) => cards.length - index,
+                  transformOrigin: "50% 0%",
+                });
+                syncProgress(0);
+                const timeline: gsap.core.Timeline = gsap.timeline({
+                  scrollTrigger: {
+                    trigger: root,
+                    start: `top top+=${pinTop}`,
+                    end: `+=${Math.round(stageHeight * (cards.length - 1))}`,
+                    pin: true,
+                    scrub: 0.5,
+                    invalidateOnRefresh: true,
+                  },
+                  onUpdate: () => {
+                    let index = 0;
+                    for (let next = 1; next < cards.length; next++) {
+                      if (timeline.time() >= 1.25 + (next - 1) * 1.7) index = next;
+                    }
+                    syncProgress(index);
+                  },
+                });
+                timeline.to(root, { "--technology-progress": 1, duration: cards.length * 1.7 - 0.6, ease: "none" }, 0);
+                for (let index = 0; index < cards.length - 1; index++) {
+                  const at = 0.9 + index * 1.7;
+                  timeline.to(cards[index], { y: -56, scale: 0.94, opacity: 0, duration: 0.55, ease: "power2.inOut" }, at);
+                  timeline.to(cards[index + 1], { y: 0, scale: 1, duration: 0.8, ease: "power2.inOut" }, at + 0.12);
+                  for (let behind = index + 2; behind < cards.length; behind++) {
+                    timeline.to(
+                      cards[behind],
+                      { y: -16 * (behind - index - 1), scale: 1 - 0.04 * (behind - index - 1), duration: 0.8, ease: "power2.inOut" },
+                      at + 0.12,
+                    );
                   }
-                  syncProgress(index);
-                },
-              });
-              timeline.to(root, { "--technology-progress": 1, duration: cards.length * 1.7 - 0.6, ease: "none" }, 0);
-              for (let index = 0; index < cards.length - 1; index++) {
-                const at = 0.9 + index * 1.7;
-                timeline.to(cards[index], { y: -56, scale: 0.94, opacity: 0, duration: 0.55, ease: "power2.inOut" }, at);
-                timeline.to(cards[index + 1], { y: 0, scale: 1, duration: 0.8, ease: "power2.inOut" }, at + 0.12);
-                for (let behind = index + 2; behind < cards.length; behind++) {
-                  timeline.to(
-                    cards[behind],
-                    { y: -16 * (behind - index - 1), scale: 1 - 0.04 * (behind - index - 1), duration: 0.8, ease: "power2.inOut" },
-                    at + 0.12,
-                  );
                 }
-              }
-            }, root);
-            ScrollTrigger.refresh();
+              }, root);
+            });
           };
 
           const scheduleLayout = () => {
@@ -156,15 +169,14 @@ export function TechnologiesCardMotion(): null {
           observer.observe(intro);
           surfaces.forEach((surface) => observer.observe(surface));
           window.addEventListener("resize", scheduleLayout);
-          updateLayout();
+          scheduleLayout();
 
           disposeMotion = () => {
             stopped = true;
             observer.disconnect();
             window.removeEventListener("resize", scheduleLayout);
             cancelAnimationFrame(frame);
-            restoreFlow();
-            ScrollTrigger.refresh();
+            if (restoreFlow()) ScrollTrigger.refresh();
           };
         })
         .catch((error: unknown) => {

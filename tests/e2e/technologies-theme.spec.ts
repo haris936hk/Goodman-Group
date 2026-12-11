@@ -72,13 +72,16 @@ test('explores architecture layers by keyboard and assembles them with reduced m
   await expect(page.getByRole('button', { name: '01 Interface', exact: true })).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#technologies-layer-detail')).toContainText('Node.js / Python / FastAPI');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const assembly = page.getByRole('button', { name: 'Separate architecture layers' });
+  const assembly = page.getByRole('button', { name: /^(Assemble|Separate) architecture layers$/ });
+  await expect(assembly).toHaveAccessibleName('Assemble architecture layers');
   await assembly.click();
   await expect(assembly).toHaveAttribute('aria-pressed', 'false');
+  await expect(assembly).toHaveAccessibleName('Separate architecture layers');
   await page.getByRole('button', { name: '03 Data & delivery', exact: true }).click();
   await expect(page.locator('#technologies-layer-detail')).toContainText('PostgreSQL / Docker');
   await assembly.click();
   await expect(assembly).toHaveAttribute('aria-pressed', 'true');
+  await expect(assembly).toHaveAccessibleName('Assemble architecture layers');
 });
 
 test('responds to live reduced-motion changes and keeps native navigation operable', async ({ page }) => {

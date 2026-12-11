@@ -74,7 +74,7 @@ export function TechnologiesShowcase() {
       </div>
       <div className="technologies-art-footer">
         <span className="technologies-art-coordinate" aria-hidden="true">WEB / MOBILE / DESKTOP</span>
-        <button className="technologies-assembly-toggle" type="button" onClick={() => setExpanded(!expanded)} aria-pressed={expanded} aria-label="Separate architecture layers"><Maximize2 size={16} aria-hidden="true" />{expanded ? "Assemble" : "Separate"}</button>
+        <button className="technologies-assembly-toggle" type="button" onClick={() => setExpanded(!expanded)} aria-pressed={expanded} aria-label={`${expanded ? "Assemble" : "Separate"} architecture layers`}><Maximize2 size={16} aria-hidden="true" />{expanded ? "Assemble" : "Separate"}</button>
       </div>
       <div className="technologies-layer-controls" role="group" aria-label="Explore software architecture">
         {layers.map((layer, index) => <button key={layer.id} type="button" aria-pressed={selected.id === layer.id} aria-controls="technologies-layer-detail" onClick={() => setSelected(layer)}><span>0{index + 1}</span>{layer.label}<ArrowUpRight size={14} aria-hidden="true" /></button>)}

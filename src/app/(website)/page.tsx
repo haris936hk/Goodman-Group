@@ -76,7 +76,8 @@ function HomeHeroSection() {
             width={297}
             height={80}
             sizes="(max-width: 640px) 150px, 200px"
-            loading="eager"
+            preload
+            fetchPriority="high"
           />
         </div>
       </div>

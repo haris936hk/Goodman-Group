@@ -6,6 +6,16 @@ function loadGsapModules() {
   return Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
 }
 
+function supportsViewTimeline(): boolean {
+  return (
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("animation-timeline", "view()")
+  );
+}
+
+const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+
 export function TechnologiesMotion(): null {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>(".technologies-page");
@@ -30,27 +40,42 @@ export function TechnologiesMotion(): null {
       const scene = showcase?.querySelector<HTMLElement>(".technologies-scene") ?? null;
       const cards = Array.from(page.querySelectorAll<HTMLElement>(".technologies-service-featured"));
 
-      let showcaseRect: DOMRect | null = null;
       let sceneFrame = 0;
       let sceneRx = 0;
       let sceneRy = 0;
 
-      const cardRects = new WeakMap<HTMLElement, DOMRect>();
-      const cardFrames = new Map<HTMLElement, number>();
-      const cardPending = new Map<HTMLElement, { x: number; y: number }>();
+      let activeCard: HTMLElement | null = null;
+      let activePointer: { x: number; y: number } | null = null;
+      let cardScrollFrame = 0;
 
-      const invalidateRects = () => {
-        showcaseRect = null;
-        cards.forEach((card) => cardRects.delete(card));
+      const updateCardGlow = (card: HTMLElement, clientX: number, clientY: number) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--pointer-x", `${clientX - rect.left - card.clientLeft}px`);
+        card.style.setProperty("--pointer-y", `${clientY - rect.top - card.clientTop}px`);
+        return rect;
       };
 
-      const enterScene = () => {
-        if (showcase) showcaseRect = showcase.getBoundingClientRect();
+      const syncActiveCard = () => {
+        if (!activeCard || !activePointer || cardScrollFrame) return;
+        cardScrollFrame = requestAnimationFrame(() => {
+          cardScrollFrame = 0;
+          if (!activeCard || !activePointer) return;
+          const rect = updateCardGlow(activeCard, activePointer.x, activePointer.y);
+          const inside =
+            activePointer.x >= rect.left &&
+            activePointer.x <= rect.right &&
+            activePointer.y >= rect.top &&
+            activePointer.y <= rect.bottom;
+          if (!inside && !activeCard.matches(":hover")) {
+            activeCard = null;
+            activePointer = null;
+          }
+        });
       };
 
       const moveScene = (event: PointerEvent) => {
         if (!showcase || event.pointerType === "touch") return;
-        const rect = showcaseRect ?? (showcaseRect = showcase.getBoundingClientRect());
+        const rect = showcase.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         sceneRx = (-(event.clientY - rect.top - rect.height / 2) / rect.height) * 12;
         sceneRy = ((event.clientX - rect.left - rect.width / 2) / rect.width) * 16;
@@ -62,7 +87,6 @@ export function TechnologiesMotion(): null {
       };
 
       const resetScene = () => {
-        showcaseRect = null;
         if (sceneFrame) {
           cancelAnimationFrame(sceneFrame);
           sceneFrame = 0;
@@ -70,79 +94,65 @@ export function TechnologiesMotion(): null {
         scene?.style.removeProperty("transform");
       };
 
-      const enterCard = (event: PointerEvent) => {
+      const trackCard = (event: PointerEvent) => {
         if (event.pointerType === "touch") return;
         const card = event.currentTarget as HTMLElement;
-        cardRects.set(card, card.getBoundingClientRect());
-      };
-
-      const moveCard = (event: PointerEvent) => {
-        if (event.pointerType === "touch") return;
-        const card = event.currentTarget as HTMLElement;
-        let rect = cardRects.get(card);
-        if (!rect) {
-          rect = card.getBoundingClientRect();
-          cardRects.set(card, rect);
+        activeCard = card;
+        activePointer = { x: event.clientX, y: event.clientY };
+        if (cardScrollFrame) {
+          cancelAnimationFrame(cardScrollFrame);
+          cardScrollFrame = 0;
         }
-        cardPending.set(card, {
-          x: event.clientX - rect.left,
-          y: event.clientY - rect.top,
-        });
-        if (cardFrames.has(card)) return;
-        const frame = requestAnimationFrame(() => {
-          cardFrames.delete(card);
-          const next = cardPending.get(card);
-          if (!next) return;
-          card.style.setProperty("--pointer-x", `${next.x}px`);
-          card.style.setProperty("--pointer-y", `${next.y}px`);
-        });
-        cardFrames.set(card, frame);
+        updateCardGlow(card, event.clientX, event.clientY);
       };
 
       const leaveCard = (event: PointerEvent) => {
         const card = event.currentTarget as HTMLElement;
-        cardRects.delete(card);
-        cardPending.delete(card);
-        const frame = cardFrames.get(card);
-        if (frame) {
-          cancelAnimationFrame(frame);
-          cardFrames.delete(card);
+        if (activeCard === card) {
+          activeCard = null;
+          activePointer = null;
+          if (cardScrollFrame) {
+            cancelAnimationFrame(cardScrollFrame);
+            cardScrollFrame = 0;
+          }
         }
       };
 
-      showcase?.addEventListener("pointerenter", enterScene, { passive: true });
       showcase?.addEventListener("pointermove", moveScene, { passive: true });
       showcase?.addEventListener("pointerleave", resetScene, { passive: true });
       cards.forEach((card) => {
-        card.addEventListener("pointerenter", enterCard, { passive: true });
-        card.addEventListener("pointermove", moveCard, { passive: true });
+        card.addEventListener("pointerenter", trackCard, { passive: true });
+        card.addEventListener("pointermove", trackCard, { passive: true });
         card.addEventListener("pointerleave", leaveCard, { passive: true });
+        card.addEventListener("pointercancel", leaveCard, { passive: true });
       });
-      window.addEventListener("resize", invalidateRects, { passive: true });
-      window.addEventListener("scroll", invalidateRects, { passive: true });
+      window.addEventListener("resize", syncActiveCard, { passive: true });
+      window.addEventListener("scroll", syncActiveCard, { capture: true, passive: true });
 
       disposePointer = () => {
-        showcase?.removeEventListener("pointerenter", enterScene);
         showcase?.removeEventListener("pointermove", moveScene);
         showcase?.removeEventListener("pointerleave", resetScene);
         resetScene();
+        if (cardScrollFrame) {
+          cancelAnimationFrame(cardScrollFrame);
+          cardScrollFrame = 0;
+        }
+        activeCard = null;
+        activePointer = null;
         cards.forEach((card) => {
-          card.removeEventListener("pointerenter", enterCard);
-          card.removeEventListener("pointermove", moveCard);
+          card.removeEventListener("pointerenter", trackCard);
+          card.removeEventListener("pointermove", trackCard);
           card.removeEventListener("pointerleave", leaveCard);
-          const frame = cardFrames.get(card);
-          if (frame) cancelAnimationFrame(frame);
+          card.removeEventListener("pointercancel", leaveCard);
           card.style.removeProperty("--pointer-x");
           card.style.removeProperty("--pointer-y");
         });
-        cardFrames.clear();
-        cardPending.clear();
-        window.removeEventListener("resize", invalidateRects);
-        window.removeEventListener("scroll", invalidateRects);
+        window.removeEventListener("resize", syncActiveCard);
+        window.removeEventListener("scroll", syncActiveCard, { capture: true });
       };
     };
 
-    const syncGsap = () => {
+    const syncScrollMotion = () => {
       generation += 1;
       const currentGen = generation;
       disposeGsap?.();
@@ -150,95 +160,148 @@ export function TechnologiesMotion(): null {
 
       if (!motionQuery.matches) return;
 
-      void loadGsapModules()
-        .then(([{ gsap }, { ScrollTrigger }]) => {
-          if (disposed || currentGen !== generation || !motionQuery.matches) return;
-          gsap.registerPlugin(ScrollTrigger);
+      const activeAnimations = new Set<Animation>();
+      const trackAnimation = (
+        element: Element,
+        keyframes: Keyframe[],
+        options: KeyframeAnimationOptions,
+      ) => {
+        if (typeof (element as HTMLElement).animate !== "function") return;
+        const anim = (element as HTMLElement).animate(keyframes, options);
+        activeAnimations.add(anim);
+        const clear = () => {
+          activeAnimations.delete(anim);
+        };
+        anim.onfinish = clear;
+        anim.oncancel = clear;
+      };
 
-          const context = gsap.context(() => {
-            const reveal = (elements: Element[], trigger: Element, stagger = 0) => {
-              if (completed.has(trigger)) return;
-              ScrollTrigger.create({
-                trigger,
-                start: "top 90%",
-                once: true,
-                onEnter: () => {
-                  completed.add(trigger);
-                  gsap.fromTo(
-                    elements,
-                    { y: 30, opacity: 0.4 },
-                    { y: 0, opacity: 1, duration: 0.85, stagger, ease: "power3.out", clearProps: "transform,opacity" },
-                  );
-                },
-              });
-            };
-
-            page.querySelectorAll("[data-technologies-reveal]").forEach((target) => {
-              const children = target.matches(".technologies-heading, .technologies-contact-inner")
-                ? [target]
-                : Array.from(target.children);
-              reveal(children, target, 0.09);
+      let observer: IntersectionObserver | null = null;
+      if (typeof window.IntersectionObserver === "function") {
+        const triggerMap = new Map<Element, () => void>();
+        observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const target = entry.target;
+              observer?.unobserve(target);
+              const run = triggerMap.get(target);
+              triggerMap.delete(target);
+              run?.();
             });
+          },
+          { rootMargin: "0px 0px -10% 0px" },
+        );
 
-            const handover = page.querySelector(".technologies-handover-art");
-            if (handover && !completed.has(handover)) {
-              ScrollTrigger.create({
-                trigger: handover,
-                start: "top 85%",
-                once: true,
-                onEnter: () => {
-                  completed.add(handover);
-                  gsap.fromTo(
-                    handover.querySelectorAll("[data-handover-layer]"),
-                    { y: 14, opacity: 0.5 },
-                    { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: "power3.out", clearProps: "transform,opacity" },
-                  );
-                },
-              });
-            }
-
-            if (!entered) {
-              entered = true;
-              gsap.fromTo(
-                ".technologies-showcase",
-                { y: 36, opacity: 0.4, rotationY: -8 },
-                { y: 0, opacity: 1, rotationY: 0, duration: 1.2, ease: "power3.out", clearProps: "transform,opacity" },
+        page.querySelectorAll("[data-technologies-reveal]").forEach((target) => {
+          if (completed.has(target)) return;
+          const elements = target.matches(".technologies-heading, .technologies-contact-inner")
+            ? [target]
+            : Array.from(target.children);
+          triggerMap.set(target, () => {
+            if (completed.has(target) || !motionQuery.matches) return;
+            completed.add(target);
+            elements.forEach((el, index) => {
+              trackAnimation(
+                el,
+                [
+                  { transform: "translateY(30px)", opacity: 0.4 },
+                  { transform: "translateY(0)", opacity: 1 },
+                ],
+                { duration: 850, delay: index * 90, easing: EASE_OUT, fill: "backwards" },
               );
-              gsap.fromTo(
-                ".technologies-hero-copy > :not(h1)",
-                { y: 14, opacity: 0.5 },
-                { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, clearProps: "transform,opacity" },
-              );
-            }
-
-            gsap.to(".technologies-scene-motion", {
-              y: 65,
-              rotation: 6,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".technologies-hero",
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.7,
-              },
             });
-          }, page);
-
-          disposeGsap = () => context.revert();
-        })
-        .catch((error: unknown) => {
-          // Animation enhancement must never prevent the static page from rendering.
-          console.error("Technologies motion could not load", error);
+          });
+          observer?.observe(target);
         });
+
+        const handover = page.querySelector(".technologies-handover-art");
+        if (handover && !completed.has(handover)) {
+          triggerMap.set(handover, () => {
+            if (completed.has(handover) || !motionQuery.matches) return;
+            completed.add(handover);
+            handover.querySelectorAll("[data-handover-layer]").forEach((layer, index) => {
+              trackAnimation(
+                layer,
+                [
+                  { transform: "translateY(14px)", opacity: 0.5 },
+                  { transform: "translateY(0)", opacity: 1 },
+                ],
+                { duration: 700, delay: index * 120, easing: EASE_OUT, fill: "backwards" },
+              );
+            });
+          });
+          observer.observe(handover);
+        }
+      }
+
+      if (!entered) {
+        entered = true;
+        const showcaseEl = page.querySelector(".technologies-showcase");
+        if (showcaseEl) {
+          trackAnimation(
+            showcaseEl,
+            [
+              { transform: "translateY(36px) rotateY(-8deg)", opacity: 0.4 },
+              { transform: "translateY(0) rotateY(0deg)", opacity: 1 },
+            ],
+            { duration: 1200, easing: EASE_OUT, fill: "backwards" },
+          );
+        }
+        page.querySelectorAll(".technologies-hero-copy > :not(h1)").forEach((el, index) => {
+          trackAnimation(
+            el,
+            [
+              { transform: "translateY(14px)", opacity: 0.5 },
+              { transform: "translateY(0)", opacity: 1 },
+            ],
+            { duration: 800, delay: index * 60, easing: EASE_OUT, fill: "backwards" },
+          );
+        });
+      }
+
+      let revertGsapFallback: (() => void) | undefined;
+      if (!supportsViewTimeline()) {
+        void loadGsapModules()
+          .then(([{ gsap }, { ScrollTrigger }]) => {
+            if (disposed || currentGen !== generation || !motionQuery.matches) return;
+            gsap.registerPlugin(ScrollTrigger);
+            const context = gsap.context(() => {
+              gsap.to(".technologies-scene-motion", {
+                y: 65,
+                rotation: 6,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: ".technologies-hero",
+                  start: "top top",
+                  end: "bottom top",
+                  scrub: 0.7,
+                },
+              });
+            }, page);
+            revertGsapFallback = () => context.revert();
+          })
+          .catch((error: unknown) => {
+            // Animation enhancement must never prevent the static page from rendering.
+            console.error("Technologies motion could not load", error);
+          });
+      }
+
+      disposeGsap = () => {
+        observer?.disconnect();
+        activeAnimations.forEach((anim) => anim.cancel());
+        activeAnimations.clear();
+        revertGsapFallback?.();
+      };
     };
 
     const handleMotionChange = () => {
       setupPointer();
-      syncGsap();
+      syncScrollMotion();
     };
 
     setupPointer();
-    syncGsap();
+    syncScrollMotion();
 
     motionQuery.addEventListener("change", handleMotionChange);
     pointerQuery.addEventListener("change", setupPointer);

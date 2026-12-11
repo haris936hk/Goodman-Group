@@ -107,12 +107,12 @@ export default function GoodmanLaboratoriesPage() {
           <div>
             <h3>Head office</h3>
             <address>{contact.headOffice}</address>
-            <a href="https://maps.app.goo.gl/ziGKsNTZPDgn5NL27" target="_blank" rel="noopener noreferrer" aria-label="View Laboratories office on Google Maps (opens in a new tab)">View on Google Maps <span aria-hidden="true">↗</span></a>
+            <a href="https://maps.app.goo.gl/ziGKsNTZPDgn5NL27" target="_blank" rel="noopener noreferrer" aria-label="View on Google Maps: Laboratories office (opens in a new tab)">View on Google Maps <span aria-hidden="true">↗</span></a>
           </div>
           <div>
             <h3>Factory</h3>
             <address>{contact.factory}</address>
-            <a href="https://maps.app.goo.gl/JGmf7zXhDnuS7L3Y7" target="_blank" rel="noopener noreferrer" aria-label="View Laboratories factory on Google Maps (opens in a new tab)">View on Google Maps <span aria-hidden="true">↗</span></a>
+            <a href="https://maps.app.goo.gl/JGmf7zXhDnuS7L3Y7" target="_blank" rel="noopener noreferrer" aria-label="View on Google Maps: Laboratories factory (opens in a new tab)">View on Google Maps <span aria-hidden="true">↗</span></a>
             <p>Manufacturing licence no.: <strong>{contact.manufacturingLicenceNumber}</strong></p>
             <a href={`tel:${contact.factoryPhonePrimary}`}>{contact.factoryPhoneRange}</a>
             <a href={`tel:${contact.factoryPhoneAlternate}`}>{contact.factoryPhoneAlternateDisplay}</a>

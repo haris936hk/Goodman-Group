@@ -105,7 +105,7 @@ export default function GoodmanBillingPage() {
           <div>
             <h3>{profile.identity.contactAddressLabel}</h3>
             <address>{company.locations[0]}</address>
-            <a className="billing-text-link" href="https://maps.app.goo.gl/bcR9n6BEF7GsEq5V6" target="_blank" rel="noopener noreferrer" aria-label="View Billing US contact address on Google Maps (opens in a new tab)">View on Google Maps <span aria-hidden="true">↗</span></a>
+            <a className="billing-text-link" href="https://maps.app.goo.gl/bcR9n6BEF7GsEq5V6" target="_blank" rel="noopener noreferrer" aria-label="View on Google Maps: Billing US contact address (opens in a new tab)">View on Google Maps <span aria-hidden="true">↗</span></a>
           </div>
           <div><h3>Leadership</h3><p>{leader.name} — {leader.role}</p><p>{leader.detail}</p></div><a className="billing-text-link" href="#billing-top">Back to top ↑</a>
         </div>
