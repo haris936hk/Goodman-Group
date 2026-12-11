@@ -260,8 +260,11 @@ test('restores readable technology cards when enlarged text, reduced motion, or 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(workbench).not.toHaveAttribute('data-pinned', 'true');
   await expect(cards.first()).toHaveCSS('position', 'relative');
-  await page.setViewportSize({ width: 1440, height: 650 });
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(workbench).toHaveAttribute('data-pinned', 'true');
+  await expect(cards.first()).toHaveCSS('position', 'absolute');
+  await page.setViewportSize({ width: 1440, height: 650 });
   await expect(workbench).not.toHaveAttribute('data-pinned', 'true');
   await expect(cards.last()).toHaveCSS('position', 'relative');
   await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Our approach' }).click();

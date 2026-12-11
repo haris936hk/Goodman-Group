@@ -19,7 +19,7 @@ export function TechnologiesCardMotion(): null {
       if (disposed) return;
       gsap.registerPlugin(ScrollTrigger);
       const media = gsap.matchMedia();
-      media.add("(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)", () => {
+      media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference) and (forced-colors: none)", () => {
         const intro = root.querySelector<HTMLElement>(".technologies-workbench-intro")!;
         const cards = Array.from(root.querySelectorAll<HTMLElement>(".technologies-stack-card"));
         const surfaces = Array.from(root.querySelectorAll<HTMLElement>(".technologies-stack-card-surface"));
