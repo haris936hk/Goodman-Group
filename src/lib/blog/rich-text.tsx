@@ -138,7 +138,7 @@ export function ResponsiveBlogImage({
       height={image.height}
       alt={image.alt}
       loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
     />
   );

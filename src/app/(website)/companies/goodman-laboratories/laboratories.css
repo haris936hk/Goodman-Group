@@ -99,6 +99,14 @@ body:has(.laboratories-page[data-theme="dark"]) { color-scheme: dark; }
 .lab-profile-nav a:focus-visible::after { transform: scaleX(1); }
 .lab-profile-nav a:active { transform: translateY(1px); }
 .lab-section { padding-block: 88px; scroll-margin-top: 24px; }
+.laboratories-page .lab-disclosure {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 5rem;
+}
+.laboratories-page #contact {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 32rem;
+}
 .lab-tinted { background: var(--lab-tint); }
 .lab-section-heading { max-width: 750px; margin-bottom: 36px; }
 .lab-section h2, .lab-contact h2 { font-size: clamp(2rem, 3.3vw, 3.5rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.12; margin-block: 16px 22px; }

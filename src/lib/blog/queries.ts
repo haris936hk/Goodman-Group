@@ -25,9 +25,17 @@ export const getPublishedAnnouncementsPage = cache(async (page: number) => {
       ],
     },
     sort: ["-publishedAt", "-id"],
+    select: {
+      slug: true,
+      title: true,
+      summary: true,
+      publishedAt: true,
+      relatedCompanies: true,
+      coverImage: true,
+    },
     page,
     limit: PAGE_SIZE,
-    depth: 2,
+    depth: 1,
     draft: false,
     overrideAccess: false,
   });

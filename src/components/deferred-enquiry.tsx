@@ -6,6 +6,10 @@ const subscribe = () => () => {};
 const clientReady = () => true;
 const serverReady = () => false;
 
+function loadEnquirySection() {
+  return import("./enquiry-section");
+}
+
 export function DeferredEnquiry() {
   const containerRef = useRef<HTMLDivElement>(null);
   const loadingRef = useRef(false);
@@ -25,7 +29,7 @@ export function DeferredEnquiry() {
     loadingRef.current = true;
     setLoading(true);
     setFailed(false);
-    void import("./enquiry-section").then(({ EnquirySection }) => {
+    void loadEnquirySection().then(({ EnquirySection }) => {
       setForm(() => EnquirySection);
     }).catch(() => {
       setFailed(true);

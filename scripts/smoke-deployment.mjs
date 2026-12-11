@@ -102,7 +102,7 @@ async function smoke(baseUrlArgument) {
     const routeUrl = new URL(route.path, baseUrl);
     const response = await getResponse(routeUrl);
     if (route.path === "/blog") {
-      requireHeaderToken(response, routeUrl, "cache-control", "no-store");
+      requireHeaderToken(response, routeUrl, "cache-control", "must-revalidate");
     }
     requireContentType(response, routeUrl, "html");
 

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { getCompanyBySlug } from "@/data/companies";
 import type { Announcement } from "@/payload-types";
+import { formatPublishedDate } from "@/lib/blog/format-date";
 import { getAuthenticatedDraft } from "@/lib/blog/queries";
 import { readMediaImage, ResponsiveBlogImage, RichText } from "@/lib/blog/rich-text";
 
@@ -19,21 +20,6 @@ export const metadata: Metadata = {
 type PreviewPageProps = {
   params: Promise<{ id: string }>;
 };
-
-function formatPublishedDate(value: string | null | undefined) {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  return {
-    machineDate: date.toISOString(),
-    label: new Intl.DateTimeFormat("en", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC",
-    }).format(date),
-  };
-}
 
 function CompanyLabels({ relatedCompanies }: { relatedCompanies: Announcement["relatedCompanies"] }) {
   const linkedCompanies = (relatedCompanies ?? [])

@@ -19,6 +19,7 @@ export function CompanyCard({ company, compact = false }: CompanyCardProps) {
       <Link
         className="company-card-link"
         href={`/companies/${company.slug}`}
+        prefetch={false}
         aria-label={`View ${company.displayName}`}
       >
         <div className="company-card-topline">

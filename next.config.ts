@@ -8,13 +8,18 @@ const nextConfig: NextConfig = {
   compress: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
   },
   async headers() {
     return [
-      ...["/blog", "/blog/:path*", "/sitemap.xml"].map((source) => ({
+      ...["/blog", "/blog/:path*"].map((source) => ({
         source,
-        headers: [{ key: "Cache-Control", value: "no-store" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
       })),
+      {
+        source: "/sitemap.xml",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
       ...[
         "/admin/:path*",
         "/api/cms",
@@ -32,7 +37,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
           },
         ],
       },
@@ -41,7 +46,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
           },
         ],
       },
@@ -50,7 +55,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
           },
         ],
       },

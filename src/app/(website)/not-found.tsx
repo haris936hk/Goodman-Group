@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { NotFoundThemeSync } from "@/components/not-found-theme-sync";
 import { initializeGroupTheme } from "@/lib/site-theme";
+import "./not-found.css";
 
 export const metadata: Metadata = {
   title: "Page not found",

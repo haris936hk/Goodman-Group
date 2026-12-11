@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useDeferredValue, useId, useMemo, useState } from "react";
 import Image from "next/image";
 import { Search } from "lucide-react";
 
@@ -19,9 +19,19 @@ type BillingDirectoryProps = {
 export function BillingDirectory({ kind, entries }: BillingDirectoryProps) {
   const id = useId();
   const [query, setQuery] = useState("");
-  const term = query.trim().toLowerCase();
-  const visible = entries.filter((entry) =>
-    [entry.name, entry.description, ...(entry.items ?? [])].join(" ").toLowerCase().includes(term),
+  const deferredQuery = useDeferredValue(query);
+  const indexedEntries = useMemo(
+    () =>
+      entries.map((entry) => ({
+        entry,
+        haystack: [entry.name, entry.description, ...(entry.items ?? [])].join(" ").toLowerCase(),
+      })),
+    [entries],
+  );
+  const term = deferredQuery.trim().toLowerCase();
+  const visible = useMemo(
+    () => (term ? indexedEntries.filter((item) => item.haystack.includes(term)).map((item) => item.entry) : entries),
+    [entries, indexedEntries, term],
   );
 
   return (

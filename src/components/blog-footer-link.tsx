@@ -8,7 +8,7 @@ export function BlogFooterLink() {
   const isCurrent = pathname === "/blog" || pathname.startsWith("/blog/");
 
   return (
-    <Link href="/blog" aria-current={isCurrent ? "page" : undefined}>
+    <Link href="/blog" prefetch={false} aria-current={isCurrent ? "page" : undefined}>
       Blog
     </Link>
   );

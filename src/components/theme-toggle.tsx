@@ -6,8 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import { readSiteTheme, setSiteTheme, type Theme } from "@/lib/site-theme";
 
 function setChromeTheme(theme: Theme) {
+  const color = theme === "light" ? "#ffffff" : "#06111f";
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-    meta.content = theme === "light" ? "#ffffff" : "#06111f";
+    if (meta.content !== color) {
+      meta.content = color;
+    }
   });
 }
 
@@ -18,14 +21,19 @@ export function ThemeToggle() {
   useEffect(() => {
     const shell = buttonRef.current?.closest<HTMLElement>(".site-shell, .company-group-frame");
     if (!shell) return;
+    const isSiteShell = shell.classList.contains("site-shell");
 
     const applyThemeToShell = (currentTheme: Theme) => {
       setTheme(currentTheme);
       if (shell.isConnected) {
-        shell.dataset.theme = currentTheme;
-        if (shell.classList.contains("site-shell")) setChromeTheme(currentTheme);
+        if (shell.dataset.theme !== currentTheme) {
+          shell.dataset.theme = currentTheme;
+        }
+        if (isSiteShell) setChromeTheme(currentTheme);
         const backdrop = document.querySelector<HTMLElement>(".mobile-nav-backdrop");
-        if (backdrop) backdrop.dataset.theme = currentTheme;
+        if (backdrop && backdrop.dataset.theme !== currentTheme) {
+          backdrop.dataset.theme = currentTheme;
+        }
       }
     };
 
@@ -41,16 +49,19 @@ export function ThemeToggle() {
       attributeFilter: ["data-theme"],
     });
 
-    const headObserver = new MutationObserver(() => {
-      if (shell.isConnected && shell.classList.contains("site-shell")) {
-        setChromeTheme(shell.dataset.theme === "light" ? "light" : "dark");
-      }
-    });
-    headObserver.observe(document.head, { childList: true });
+    let headObserver: MutationObserver | null = null;
+    if (isSiteShell) {
+      headObserver = new MutationObserver(() => {
+        if (shell.isConnected) {
+          setChromeTheme(shell.dataset.theme === "light" ? "light" : "dark");
+        }
+      });
+      headObserver.observe(document.head, { childList: true });
+    }
 
     return () => {
       rootObserver.disconnect();
-      headObserver.disconnect();
+      headObserver?.disconnect();
     };
   }, []);
 

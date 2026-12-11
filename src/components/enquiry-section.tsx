@@ -28,7 +28,7 @@ import {
   Select,
   SelectValue,
 } from "react-aria-components";
-import { getCountries, getCountryCallingCode } from "libphonenumber-js";
+import { getCountries, getCountryCallingCode } from "libphonenumber-js/min";
 
 import {
   companyOptions,
@@ -37,6 +37,7 @@ import {
   type CompanyOptionId,
   type EnquiryTypeId,
 } from "@/data/enquiry";
+import "@/app/(website)/enquiry.css";
 
 interface CountryOption {
   readonly id: string;

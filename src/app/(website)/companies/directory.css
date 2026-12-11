@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Goodman Group - Company Directory Styles (/companies)
+   ========================================================================== */
+
+.directory-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.4fr);
+  gap: 3rem;
+  padding-top: 10rem;
+  padding-bottom: 5rem;
+}
+
+.back-link {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gray-300);
+  font-size: 0.78rem;
+}
+
+.back-link svg {
+  width: 1rem;
+}
+
+.directory-heading {
+  grid-column: 1 / -1;
+}
+
+.directory-heading h1 {
+  max-width: 65rem;
+  margin: 1.3rem 0 1.5rem;
+  font-size: clamp(3.8rem, 7.7vw, 8rem);
+  font-weight: 520;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+}
+
+.directory-heading > p:last-child {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--gray-300);
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  line-height: 1.65;
+}
+
+.directory-content {
+  padding-bottom: 10rem;
+}
+
+.company-directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.directory-company-panel {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  overflow: hidden;
+  contain: layout style paint;
+  isolation: isolate;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) 1fr auto;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem 3rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.directory-company-panel::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    circle 13rem at var(--glow-x) var(--glow-y),
+    color-mix(in srgb, var(--company-accent) 24%, transparent),
+    color-mix(in srgb, var(--company-accent) 8%, transparent) 42%,
+    transparent 72%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.directory-company-panel:focus-within::after {
+  opacity: 0.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .directory-company-panel:hover::after {
+    opacity: 1;
+  }
+}
+
+.directory-company-panel:focus-within {
+  border-color: color-mix(in srgb, var(--company-accent) 45%, transparent);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 25px 70px rgba(3, 13, 24, 0.4), 0 0 50px color-mix(in srgb, var(--company-accent) 10%, transparent);
+  transform: translateY(-2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .directory-company-panel:hover {
+    border-color: color-mix(in srgb, var(--company-accent) 45%, transparent);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 25px 70px rgba(3, 13, 24, 0.4), 0 0 50px color-mix(in srgb, var(--company-accent) 10%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+.directory-panel-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.directory-panel-index {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--green);
+}
+
+.directory-panel-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 11rem;
+  height: 6.5rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+}
+
+.directory-panel-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.directory-panel-logo[data-company="goodman-technologies"],
+.site-shell[data-theme="light"] .directory-panel-logo[data-company="goodman-technologies"] {
+  background: #11192d;
+  border: 1px solid rgba(140, 101, 219, 0.35);
+  box-shadow: none;
+}
+
+.directory-panel-logo[data-company="goodman-technologies"] img {
+  filter: none;
+}
+
+.directory-text-identity {
+  font-family: var(--font-display, var(--font-sans));
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #06111f;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.directory-panel-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.directory-panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.directory-panel-business {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--company-accent, var(--cyan));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.directory-panel-header h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.directory-panel-legal {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+}
+
+.directory-panel-summary {
+  margin: 0;
+  color: var(--gray-300);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  max-width: 44rem;
+}
+
+.directory-panel-locations {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--gray-400);
+}
+
+.directory-panel-action {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+
+.directory-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.directory-view-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--company-accent, var(--line));
+}
+
+/* Light Theme */
+.site-shell[data-theme="light"] .back-link {
+  color: #174a87;
+  font-weight: 600;
+}
+
+.site-shell[data-theme="light"] .back-link:hover {
+  color: #0b2036;
+}
+
+.site-shell[data-theme="light"] .directory-heading h1 {
+  color: #06111f;
+}
+
+.site-shell[data-theme="light"] .directory-heading > p:last-child {
+  color: #475569;
+}
+
+.site-shell[data-theme="light"] .directory-company-panel {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(23, 74, 135, 0.16);
+  box-shadow: 0 10px 32px rgba(11, 32, 54, 0.06);
+}
+
+.site-shell[data-theme="light"] .directory-company-panel:focus-within {
+  border-color: var(--company-accent, #174a87);
+  box-shadow: 0 18px 45px rgba(11, 32, 54, 0.1), 0 0 30px color-mix(in srgb, var(--company-accent, #174a87) 12%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-shell[data-theme="light"] .directory-company-panel:hover {
+    border-color: var(--company-accent, #174a87);
+    box-shadow: 0 18px 45px rgba(11, 32, 54, 0.1), 0 0 30px color-mix(in srgb, var(--company-accent, #174a87) 12%, transparent);
+  }
+}
+
+.site-shell[data-theme="light"] .directory-panel-index {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.site-shell[data-theme="light"] .directory-panel-logo {
+  background: #ffffff;
+  border: 1px solid rgba(23, 74, 135, 0.12);
+  box-shadow: inset 0 1px 3px rgba(11, 32, 54, 0.04);
+}
+
+.site-shell[data-theme="light"] .directory-panel-business {
+  color: #174a87;
+  font-weight: 600;
+}
+
+.site-shell[data-theme="light"] .directory-panel-header h3 {
+  color: #06111f;
+}
+
+.site-shell[data-theme="light"] .directory-panel-legal {
+  color: #64748b;
+}
+
+.site-shell[data-theme="light"] .directory-panel-summary {
+  color: #475569;
+}
+
+.site-shell[data-theme="light"] .directory-panel-locations {
+  color: #334155;
+}
+
+.site-shell[data-theme="light"] .directory-panel-locations strong {
+  color: #06111f;
+}
+
+.site-shell[data-theme="light"] .directory-view-link {
+  background: rgba(23, 74, 135, 0.08);
+  border: 1px solid rgba(23, 74, 135, 0.22);
+  color: #174a87;
+  font-weight: 600;
+}
+
+.site-shell[data-theme="light"] .directory-view-link:hover {
+  background: rgba(23, 74, 135, 0.16);
+  border-color: var(--company-accent, #174a87);
+  color: #0b2036;
+}
+
+/* Responsive & Reduced Motion */
+@media (max-width: 1080px) {
+  .directory-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .directory-company-panel {
+    grid-template-columns: minmax(12rem, 15rem) 1fr auto;
+    gap: 2rem;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .directory-company-panel {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .directory-hero {
+    padding-top: 7.5rem;
+  }
+
+  .directory-heading h1 {
+    font-size: clamp(3.4rem, 15vw, 5rem);
+  }
+
+  .directory-company-panel {
+    padding: 1.5rem;
+  }
+
+  .directory-content {
+    padding-bottom: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-company-panel::after {
+    display: none;
+  }
+
+  .directory-company-panel:hover,
+  .directory-company-panel:focus-within {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .directory-company-panel::after {
+    display: none;
+  }
+}

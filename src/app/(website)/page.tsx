@@ -23,7 +23,7 @@ import { goodmanLaboratoriesProfile } from "@/data/goodman-laboratories";
 import { goodmanMedicalEquipmentProfile } from "@/data/goodman-medical-equipment";
 import { walGreenChemicalsProfile } from "@/data/wal-green-chemicals";
 import { OrganizationJsonLd } from "@/lib/structured-data";
-import "./enquiry.css";
+import "./home.css";
 
 const clientCategories = [
   { label: goodmanGroup.customerTypes[0], icon: Landmark },
@@ -44,6 +44,7 @@ function HomeHeroSection() {
             <Link
               key={company.slug}
               href={`/companies/${company.slug}`}
+              prefetch={false}
               className={`orbit-node orbit-node-${index + 1}`}
               data-orbit-node
             >
@@ -64,8 +65,9 @@ function HomeHeroSection() {
             alt="Goodman Group"
             width={280}
             height={119}
-            sizes="(max-width: 640px) 120px, 160px"
-            priority
+            sizes="(max-width: 640px) 150px, 200px"
+            preload
+            fetchPriority="high"
           />
           <Image
             className="group-core-logo-light"
@@ -74,6 +76,7 @@ function HomeHeroSection() {
             width={297}
             height={80}
             sizes="(max-width: 640px) 150px, 200px"
+            loading="eager"
           />
         </div>
       </div>

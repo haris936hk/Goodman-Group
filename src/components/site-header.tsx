@@ -139,14 +139,19 @@ export function SiteHeader() {
 
   return (
     <header ref={headerRef} className="site-header glass-nav">
-      <Link className="brand-link" href="/" aria-label="Goodman Group home">
+      <Link
+        className="brand-link"
+        href="/"
+        prefetch={pathname === "/" ? false : undefined}
+        aria-label="Goodman Group home"
+      >
         <Image
           src="/assets/logos/GG-white.png"
           alt="Goodman Group"
           width={280}
           height={119}
-          sizes="(max-width: 1080px) 96px, 112px"
-          priority
+          sizes="(max-width: 640px) 150px, 200px"
+          loading="eager"
         />
       </Link>
 
@@ -155,6 +160,7 @@ export function SiteHeader() {
           <Link
             key={item.label}
             href={item.href}
+            prefetch={item.href === "/companies" ? undefined : false}
             aria-current={isCurrentDestination(item.href) ? "page" : undefined}
           >
             {item.label}
@@ -224,6 +230,7 @@ export function SiteHeader() {
                     <div key={item.label}>
                       <Link
                         href={item.href}
+                        prefetch={item.href === "/companies" ? undefined : false}
                         aria-current={
                           isCurrentDestination(item.href)
                             ? "page"

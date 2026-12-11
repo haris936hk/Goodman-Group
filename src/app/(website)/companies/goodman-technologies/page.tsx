@@ -44,7 +44,7 @@ export default function GoodmanTechnologiesPage() {
       <header className="technologies-hero" id="technologies-top">
         <div className="technologies-shell technologies-hero-grid">
           <div className="technologies-hero-copy">
-            <div className="technologies-logo-plate"><Image src={company.logo!.src} width={1383} height={1137} sizes="(max-width: 640px) 180px, 220px" alt="Goodman Technologies logo" fetchPriority="high" /></div>
+            <div className="technologies-logo-plate"><Image src={company.logo!.src} width={1383} height={1137} sizes="(max-width: 640px) 180px, 220px" alt="Goodman Technologies logo" preload fetchPriority="high" /></div>
             <p className="technologies-eyebrow">Goodman Technologies</p>
             <h1>From idea to <span className="technologies-headline-accent">software</span> that ships<span className="technologies-headline-period">.</span></h1>
             <p className="technologies-intro">{company.summary}</p>

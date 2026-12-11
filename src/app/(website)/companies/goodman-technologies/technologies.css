@@ -69,7 +69,7 @@ html:has(.technologies-page[data-theme="dark"]), body:has(.technologies-page[dat
 .technologies-showcase-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 24px; padding-block: 20px; border-bottom: 1px solid var(--showcase-divider); color: var(--showcase-muted); font-family: var(--font-geist-mono), monospace; font-size: .75rem; }
 .technologies-showcase-bar > span { display: flex; align-items: center; gap: 9px; }
 .technologies-status-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--technologies-cyan); box-shadow: 0 0 12px light-dark(#17627722, #90d8f688); }
-.technologies-art { position: relative; aspect-ratio: 1.08; width: 100%; perspective: 1100px; overflow: clip; }
+.technologies-art { position: relative; aspect-ratio: 1.08; width: 100%; perspective: 1100px; overflow: clip; contain: layout style; }
 .technologies-scene-motion, .technologies-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
 .technologies-scene { transform: rotateX(var(--scene-rx)) rotateY(var(--scene-ry)); transition: transform 200ms ease-out; }
 .technologies-stack { --layer-gap: 76px; position: absolute; inset: 15% 20% 21%; transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-32deg); }
@@ -104,6 +104,10 @@ html:has(.technologies-page[data-theme="dark"]), body:has(.technologies-page[dat
 .technologies-metrics strong { color: var(--technologies-accent); font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1; letter-spacing: -.05em; }
 .technologies-metrics span { color: var(--technologies-muted); font-size: .85rem; }
 .technologies-section { padding-block: clamp(64px, 7vw, 112px); }
+.technologies-page #contact {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 24rem;
+}
 .technologies-tinted { background: var(--technologies-tint); }
 .technologies-heading { max-width: 780px; margin-bottom: 48px; }
 .technologies-heading h2, .technologies-contact h2 { margin-top: 18px; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.12; letter-spacing: -.05em; font-weight: 600; overflow-wrap: anywhere; }

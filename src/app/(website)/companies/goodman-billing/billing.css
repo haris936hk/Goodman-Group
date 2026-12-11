@@ -140,7 +140,7 @@ body:has(.billing-page[data-theme="dark"]) { color-scheme: dark; }
 .billing-directory-tools > p { font-size: .78rem; color: var(--billing-muted); padding-bottom: 16px; }
 .billing-clear { background: transparent; color: var(--billing-ink); border: 0; text-decoration: underline; cursor: pointer; padding-bottom: 16px; font-size: .8rem; }
 .billing-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.billing-directory-card { padding: 25px; border: 1px solid var(--billing-line); background: var(--billing-surface); border-radius: 10px; transition: transform 240ms cubic-bezier(.22, 1, .36, 1); animation: billing-result-reveal 240ms cubic-bezier(.22, 1, .36, 1); }
+.billing-directory-card { padding: 25px; border: 1px solid var(--billing-line); background: var(--billing-surface); border-radius: 10px; content-visibility: auto; contain-intrinsic-block-size: auto 18rem; transition: transform 240ms cubic-bezier(.22, 1, .36, 1); animation: billing-result-reveal 240ms cubic-bezier(.22, 1, .36, 1); }
 .billing-card-icon { display: grid; place-items: center; width: 68px; height: 68px; margin-bottom: 22px; border-radius: 18px; background: var(--billing-service-icon-bg); border: 1px solid var(--billing-service-icon-bg); }
 .billing-card-icon img { display: block; width: 52px; height: 52px; object-fit: contain; filter: brightness(0) invert(1); }
 .billing-directory-card h3 { font-size: 1.02rem; line-height: 1.4; letter-spacing: -.015em; }

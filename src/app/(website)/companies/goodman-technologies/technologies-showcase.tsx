@@ -9,13 +9,19 @@ const layers = [
   { id: "data", label: "Data & delivery", detail: "Structured data and a considered path from development to deployment.", tools: "PostgreSQL / Docker" },
 ] as const;
 
+const dataGridCells = Array.from({ length: 12 }, (_, index) => ({
+  id: index,
+  x: 34 + (index % 4) * 79,
+  y: 51 + Math.floor(index / 4) * 57,
+}));
+
 function ArchitecturePlane({ kind }: { kind: "interface" | "application" | "data" }) {
   const gradientId = useId();
   const isData = kind === "data";
 
   return (
     <div className={`technologies-plane technologies-plane-${kind}`}>
-      <svg className="technologies-plane-surface" width="1440" height="1200" viewBox="0 0 360 300" preserveAspectRatio="none" fill="none" focusable="false" shapeRendering="geometricPrecision">
+      <svg className="technologies-plane-surface" width="360" height="300" viewBox="0 0 360 300" preserveAspectRatio="none" fill="none" focusable="false" shapeRendering="geometricPrecision">
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="360" y2="300" gradientUnits="userSpaceOnUse">
             <stop stopColor="var(--plane-start)" />
@@ -40,7 +46,7 @@ function ArchitecturePlane({ kind }: { kind: "interface" | "application" | "data
           <path d="M36 205H181M36 251H181" stroke="var(--technologies-cyan)" strokeWidth="5" strokeLinecap="round" />
         </>}
         {isData && <>
-          <g fill="var(--showcase-cyan-fill)" stroke="var(--technologies-cyan)" strokeWidth="1.5">{Array.from({ length: 12 }, (_, index) => <rect key={index} x={34 + (index % 4) * 79} y={51 + Math.floor(index / 4) * 57} width="55" height="35" rx="4" />)}</g>
+          <g fill="var(--showcase-cyan-fill)" stroke="var(--technologies-cyan)" strokeWidth="1.5">{dataGridCells.map((cell) => <rect key={cell.id} x={cell.x} y={cell.y} width="55" height="35" rx="4" />)}</g>
           <path d="M38 254H104M146 254H212M254 254H320" stroke="var(--technologies-cyan)" strokeWidth="7" strokeLinecap="round" />
         </>}
       </svg>

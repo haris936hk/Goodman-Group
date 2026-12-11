@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Goodman Group - Not Found (404) Styles
+   ========================================================================== */
+
+.not-found-main {
+  display: flex;
+  min-height: 72svh;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 9rem;
+  padding-bottom: 6rem;
+}
+
+.not-found-main h1 {
+  max-width: 60rem;
+  margin: 1.2rem 0;
+  font-size: clamp(3.4rem, 7vw, 7rem);
+  font-weight: 520;
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+}
+
+.not-found-main > p:not(.eyebrow) {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--gray-300);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.not-found-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem 0.9rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 680;
+  transition: box-shadow var(--duration) var(--ease-out), border-color var(--duration) var(--ease-out);
+}
+
+.button svg,
+.text-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.button-primary {
+  border: 1px solid rgba(120, 227, 246, 0.44);
+  background: linear-gradient(135deg, rgba(23, 74, 135, 0.94), rgba(37, 142, 158, 0.72));
+  box-shadow: 0 12px 40px rgba(27, 124, 174, 0.28), inset 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.button-primary:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 16px 55px rgba(49, 181, 215, 0.32), inset 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--gray-100);
+  font-size: 0.9rem;
+  font-weight: 620;
+  transition: color var(--duration-fast) ease;
+}
+
+.text-link:hover {
+  color: var(--cyan-soft);
+}
+
+/* Light Theme */
+.site-shell[data-theme="light"] .not-found-main h1 {
+  color: #06111f;
+}
+
+.site-shell[data-theme="light"] .not-found-main > p:not(.eyebrow) {
+  color: #475569;
+}
+
+.site-shell[data-theme="light"] .button-primary {
+  background: linear-gradient(135deg, #174a87, #0f609b);
+  border-color: #174a87;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(23, 74, 135, 0.25), inset 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.site-shell[data-theme="light"] .button-primary:hover {
+  background: linear-gradient(135deg, #113c70, #0c4e7f);
+  border-color: #113c70;
+  box-shadow: 0 12px 30px rgba(23, 74, 135, 0.32);
+  color: #ffffff;
+}
+
+.site-shell[data-theme="light"] .button-primary:focus-visible {
+  outline: 2px solid #174a87;
+  outline-offset: 3px;
+}
+
+.site-shell[data-theme="light"] .text-link {
+  color: #174a87;
+  font-weight: 600;
+}
+
+.site-shell[data-theme="light"] .text-link:hover {
+  color: #0b2036;
+}
+
+@media (max-width: 640px) {
+  .not-found-main {
+    min-height: 70svh;
+    padding-top: 8rem;
+  }
+
+  .not-found-main h1 {
+    font-size: clamp(3rem, 15vw, 4.6rem);
+  }
+
+  .not-found-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { getCompanyBySlug } from "@/data/companies";
 import type { Announcement } from "@/payload-types";
+import { formatPublishedDate } from "@/lib/blog/format-date";
 import { getPublishedAnnouncementsPage } from "@/lib/blog/queries";
 import { readMediaImage, ResponsiveBlogImage } from "@/lib/blog/rich-text";
 
@@ -19,21 +20,6 @@ function parsePageNumber(value: string | undefined): number | null {
   if (!value || !/^\d+$/.test(value)) return null;
   const page = Number(value);
   return page > 0 ? page : null;
-}
-
-function formatPublishedDate(value: string | null | undefined) {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  return {
-    machineDate: date.toISOString(),
-    label: new Intl.DateTimeFormat("en", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "UTC",
-    }).format(date),
-  };
 }
 
 function CompanyLinks({ relatedCompanies }: { relatedCompanies: Announcement["relatedCompanies"] }) {

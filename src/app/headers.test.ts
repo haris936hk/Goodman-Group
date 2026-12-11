@@ -90,7 +90,7 @@ describe("Next.js response headers configuration", () => {
     for (const path of publishedPreviewPaths) {
       const headers = resolveHeadersForPath(path, rules);
       expect(headers.get("x-robots-tag"), `expected no x-robots-tag on ${path}`).toBeUndefined();
-      expect(headers.get("cache-control"), `expected public blog no-store on ${path}`).toBe("no-store");
+      expect(headers.get("cache-control"), `expected public blog must-revalidate on ${path}`).toBe("public, max-age=0, must-revalidate");
     }
   });
 
@@ -98,10 +98,10 @@ describe("Next.js response headers configuration", () => {
     const rules = (await nextConfig.headers!()) as HeaderRule[];
 
     const assetHeaders = resolveHeadersForPath("/assets/brand/goodman-logo.svg", rules);
-    expect(assetHeaders.get("cache-control")).toBe("public, max-age=86400, stale-while-revalidate=604800");
+    expect(assetHeaders.get("cache-control")).toBe("public, max-age=2592000, stale-while-revalidate=86400");
 
     const blogHeaders = resolveHeadersForPath("/blog", rules);
-    expect(blogHeaders.get("cache-control")).toBe("no-store");
+    expect(blogHeaders.get("cache-control")).toBe("public, max-age=0, must-revalidate");
 
     const sitemapHeaders = resolveHeadersForPath("/sitemap.xml", rules);
     expect(sitemapHeaders.get("cache-control")).toBe("no-store");

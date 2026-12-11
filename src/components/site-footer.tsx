@@ -22,7 +22,7 @@ export function SiteFooter({ currentCompanySlug }: { currentCompanySlug?: string
             alt="Goodman Group"
             width={280}
             height={119}
-            sizes="(max-width: 640px) 170px, 200px"
+            sizes="(max-width: 640px) 150px, 200px"
           />
           <p>
             {goodmanGroup.description}
@@ -35,7 +35,7 @@ export function SiteFooter({ currentCompanySlug }: { currentCompanySlug?: string
               href === "/blog" ? (
                 <BlogFooterLink key={label} />
               ) : (
-                <Link key={label} href={href}>
+                <Link key={label} href={href} prefetch={false}>
                   {label}
                 </Link>
               )
@@ -44,6 +44,7 @@ export function SiteFooter({ currentCompanySlug }: { currentCompanySlug?: string
               <Link
                 key={company.slug}
                 href={`/companies/${company.slug}`}
+                prefetch={false}
                 aria-current={company.slug === currentCompanySlug ? "page" : undefined}
               >
                 {company.displayName}
@@ -105,7 +106,7 @@ export function SiteFooter({ currentCompanySlug }: { currentCompanySlug?: string
       </div>
       <div className="footer-meta">
         <p>Goodman Group</p>
-        <Link href="#top">Back to top ↑</Link>
+        <Link href="#top" prefetch={false}>Back to top ↑</Link>
       </div>
     </footer>
   );

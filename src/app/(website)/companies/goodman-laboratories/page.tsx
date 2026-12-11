@@ -47,7 +47,7 @@ export default function GoodmanLaboratoriesPage() {
             <p className="lab-security"><ShieldCheck size={18} aria-hidden="true" /> Manufacturing, quality, and dependable supply</p>
           </div>
           <aside className="lab-hero-panel" aria-label="Goodman Laboratories at a glance">
-            <div className="lab-panel-brand">{company.logo ? <Image src={company.logo.src} alt={`${company.displayName} logo`} width={company.logo.width} height={company.logo.height} priority sizes="240px" /> : null}</div>
+            <div className="lab-panel-brand">{company.logo ? <Image src={company.logo.src} alt={`${company.displayName} logo`} width={company.logo.width} height={company.logo.height} preload fetchPriority="high" sizes="240px" /> : null}</div>
             <p className="lab-panel-label"><span /> {profile.identity.tagline}</p>
             <h2>Purpose in every product.<br />Care beyond production.</h2>
             <ul className="lab-panel-capabilities">{profile.identity.capabilities.slice(0, 3).map((capability, index) => <li key={capability}><span>0{index + 1}</span>{capability}<Check size={17} aria-hidden="true" /></li>)}</ul>

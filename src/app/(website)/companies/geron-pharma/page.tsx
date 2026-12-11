@@ -71,7 +71,8 @@ export default function GeronPharmaPage() {
                     alt={`${company.displayName} logo`}
                     width={company.logo.width}
                     height={company.logo.height}
-                    priority
+                    preload
+                    fetchPriority="high"
                     sizes="(max-width: 640px) 200px, 280px"
                   />
                 ) : null}

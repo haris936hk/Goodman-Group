@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { companies } from "@/data/companies";
 import { OrganizationJsonLd } from "@/lib/structured-data";
+import "./directory.css";
 
 export const metadata: Metadata = {
   title: "Our Companies",
@@ -98,6 +99,7 @@ export default function CompaniesPage() {
                 <div className="directory-panel-action">
                   <Link
                     href={`/companies/${company.slug}`}
+                    prefetch={false}
                     className="directory-view-link"
                     aria-label={`View ${company.displayName}`}
                   >

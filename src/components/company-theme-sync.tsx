@@ -18,18 +18,29 @@ export function CompanyThemeSync(): null {
     const palette = palettes.find(({ className }) => shell?.classList.contains(className));
     if (!shell || !palette) return;
 
+    const syncChromeMeta = (theme: "light" | "dark") => {
+      const targetColor = palette[theme];
+      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
+        if (meta.content !== targetColor) {
+          meta.content = targetColor;
+        }
+      });
+    };
     const apply = () => {
       if (!shell.isConnected) return;
       const theme = readSiteTheme();
-      shell.dataset.theme = theme;
-      document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-        meta.content = palette[theme];
-      });
+      if (shell.dataset.theme !== theme) {
+        shell.dataset.theme = theme;
+      }
+      syncChromeMeta(theme);
     };
     apply();
     const themeObserver = new MutationObserver(apply);
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const headObserver = new MutationObserver(apply);
+    const headObserver = new MutationObserver(() => {
+      if (!shell.isConnected) return;
+      syncChromeMeta(shell.dataset.theme === "light" ? "light" : "dark");
+    });
     headObserver.observe(document.head, { childList: true });
     return () => {
       themeObserver.disconnect();

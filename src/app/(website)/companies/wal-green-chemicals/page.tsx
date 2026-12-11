@@ -62,7 +62,8 @@ function WalGreenHero() {
                 alt={`${company.displayName} logo`}
                 width={company.logo.width}
                 height={company.logo.height}
-                priority
+                preload
+                fetchPriority="high"
                 sizes="(max-width: 640px) 220px, 280px"
               />
             ) : null}

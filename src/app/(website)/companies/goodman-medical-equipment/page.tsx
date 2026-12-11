@@ -45,7 +45,7 @@ export default function GoodmanMedicalEquipmentPage() {
             <p className="med-assurance"><PackageCheck size={18} aria-hidden="true" />{profile.messaging[4].value}</p>
           </div>
           <aside className="med-hero-panel" aria-label="Healthcare supply at a glance">
-            <div className="med-panel-brand">{company.logo ? <Image src={company.logo.src} alt={`${company.displayName} logo`} width={company.logo.width} height={company.logo.height} priority sizes="200px" /> : null}</div>
+            <div className="med-panel-brand">{company.logo ? <Image src={company.logo.src} alt={`${company.displayName} logo`} width={company.logo.width} height={company.logo.height} preload fetchPriority="high" sizes="200px" /> : null}</div>
             <p className="med-panel-label"><span />{profile.messaging[2].value}</p>
             <h2>Healthcare essentials.<br />Dependable supply.</h2>
             <ul className="med-panel-products">{profile.products.map((product, index) => <li key={product.name}><span>0{index + 1}</span>{product.name}<Check size={17} aria-hidden="true" /></li>)}</ul>
